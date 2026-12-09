@@ -44,18 +44,18 @@ window.REPORTS = [
     tag: "TTD"
   },
   {
-    group: "Progress Paket",
-    title: "Progress Paket Harian November",
+    group: "Data Incoming per Hari",
+    title: "Data Incoming per Hari November",
     desc: "Rekap incoming AWB per hari, 8 DP — November 2026.",
     url: "https://docs.google.com/spreadsheets/d/1YS4SzCSJFR8_4byQvR0XCIq8kembaus4sqI9su3BUZY/edit",
-    tag: "HARIAN"
+    tag: "INCOMING"
   },
   {
-    group: "Progress Paket",
-    title: "Progress Paket Harian Desember",
+    group: "Data Incoming per Hari",
+    title: "Data Incoming per Hari Desember",
     desc: "Rekap incoming AWB per hari, 8 DP — ringkasan + tab per DP.",
     url: "https://docs.google.com/spreadsheets/d/1eq5jlOV0ym0lJnllEUPO3wawFjbAC-XMu2hO7rOtX5I/edit",
-    tag: "HARIAN"
+    tag: "INCOMING"
   },
   {
     group: "CC",
