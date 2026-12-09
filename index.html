@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dashboard Report MAX</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4f6f8; --surface:#ffffff; --text:#14202b; --muted:#5f6c78; --line:#e2e7ec;
+  --accent:#0f766e; --accent-soft:#e6f4f2; --coral:#e2614b; --shadow:0 1px 2px rgba(16,24,40,.06),0 4px 14px rgba(16,24,40,.06);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0f151b; --surface:#18212a; --text:#e7edf2; --muted:#94a2ae; --line:#26323d;
+    --accent:#2dd4bf; --accent-soft:#12302d; --coral:#f28b76; --shadow:0 1px 2px rgba(0,0,0,.4);
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0f151b; --surface:#18212a; --text:#e7edf2; --muted:#94a2ae; --line:#26323d;
+  --accent:#2dd4bf; --accent-soft:#12302d; --coral:#f28b76; --shadow:0 1px 2px rgba(0,0,0,.4);
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;font-size:15px;line-height:1.5}
+.wrap{max-width:1120px;margin:0 auto;padding:28px 16px 48px}
+header{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-end;justify-content:space-between;margin-bottom:24px}
+h1{margin:0;font-size:26px;letter-spacing:-.01em}
+.sub{color:var(--muted);margin:4px 0 0}
+.search{flex:1 1 260px;max-width:340px;padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--text);font:inherit}
+.search:focus{outline:2px solid var(--accent);outline-offset:1px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.chip{border:1px solid var(--line);background:var(--surface);color:var(--muted);padding:6px 12px;border-radius:999px;font:inherit;font-size:13px;cursor:pointer}
+.chip.on{background:var(--accent);border-color:var(--accent);color:#fff}
+h2{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:26px 0 10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.card{all:unset;box-sizing:border-box;display:flex;flex-direction:column;gap:8px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px;box-shadow:var(--shadow);cursor:pointer;transition:transform .12s,border-color .12s}
+.card:hover,.card:focus-visible{transform:translateY(-2px);border-color:var(--accent)}
+.card.off{cursor:default;opacity:.6}
+.card.off:hover{transform:none;border-color:var(--line)}
+.tag{align-self:flex-start;font-size:11px;font-weight:700;letter-spacing:.06em;padding:3px 8px;border-radius:6px;background:var(--accent-soft);color:var(--accent)}
+.card h3{margin:0;font-size:16px}
+.card p{margin:0;color:var(--muted);font-size:13.5px;flex:1}
+.go{font-size:13px;font-weight:600;color:var(--accent)}
+.card.off .go{color:var(--coral)}
+.empty{color:var(--muted);padding:30px 0;text-align:center}
+/* Viewer */
+.viewer{position:fixed;inset:0;background:var(--bg);display:none;flex-direction:column;z-index:10}
+.viewer.open{display:flex}
+.vbar{display:flex;align-items:center;gap:10px;padding:10px 16px;border-bottom:1px solid var(--line);background:var(--surface);flex-wrap:wrap}
+.vbar strong{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.btn{border:1px solid var(--line);background:var(--surface);color:var(--text);padding:7px 12px;border-radius:8px;font:inherit;font-size:13.5px;cursor:pointer;text-decoration:none}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.viewer iframe{flex:1;width:100%;border:0;background:#fff}
+.hint{font-size:12px;color:var(--muted);padding:6px 16px;background:var(--surface);border-top:1px solid var(--line)}
+footer{margin-top:40px;color:var(--muted);font-size:12.5px;text-align:center}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>Dashboard Report MAX</h1>
+      <p class="sub">Area MAX · 8 DP Maluku Utara — klik kartu untuk membuka spreadsheet.</p>
+    </div>
+    <input id="q" class="search" type="search" placeholder="Cari report… (CT, TTD, harian)" aria-label="Cari report">
+  </header>
+  <div class="chips" id="chips"></div>
+  <main id="list"></main>
+  <footer>Link report diatur di <code>reports.js</code>.</footer>
+</div>
+
+<div class="viewer" id="viewer" role="dialog" aria-modal="true">
+  <div class="vbar">
+    <button class="btn" id="back" type="button">← Kembali</button>
+    <strong id="vtitle"></strong>
+    <a class="btn primary" id="vopen" target="_blank" rel="noopener">Buka di Google Sheets ↗</a>
+  </div>
+  <iframe id="frame" title="Spreadsheet"></iframe>
+  <div class="hint">Tidak tampil? Pastikan sudah login akun Google yang punya akses, atau klik “Buka di Google Sheets”.</div>
+</div>
+
+<script src="reports.js"></script>
+<script>
+(function(){
+  var R = window.REPORTS || [];
+  var list = document.getElementById('list'), chips = document.getElementById('chips'), q = document.getElementById('q');
+  var viewer = document.getElementById('viewer'), frame = document.getElementById('frame');
+  var group = 'Semua';
+
+  function slug(s){ return s.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,''); }
+  function sheetId(u){ var m = /\/spreadsheets\/d\/([A-Za-z0-9_-]+)/.exec(u||''); return m ? m[1] : null; }
+  function gidOf(r){ if (r.gid) return r.gid; var m = /[#&?]gid=(\d+)/.exec(r.url||''); return m ? m[1] : null; }
+  function embedUrl(r){
+    var id = sheetId(r.url); if (!id) return r.url;
+    var g = gidOf(r);
+    return 'https://docs.google.com/spreadsheets/d/' + id + '/htmlview?widget=true&headers=false' + (g ? '&gid=' + g : '');
+  }
+  function el(tag, cls, text){ var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+
+  var groups = ['Semua'];
+  R.forEach(function(r){ if (groups.indexOf(r.group) < 0) groups.push(r.group); });
+  groups.forEach(function(g){
+    var b = el('button', 'chip' + (g === group ? ' on' : ''), g); b.type = 'button';
+    b.onclick = function(){ group = g; [].forEach.call(chips.children, function(c){ c.classList.toggle('on', c.textContent === g); }); render(); };
+    chips.appendChild(b);
+  });
+
+  function render(){
+    var term = q.value.trim().toLowerCase();
+    list.innerHTML = '';
+    var shown = 0;
+    groups.slice(1).forEach(function(g){
+      if (group !== 'Semua' && group !== g) return;
+      var items = R.filter(function(r){
+        return r.group === g && (!term || (r.title + ' ' + r.desc + ' ' + r.tag).toLowerCase().indexOf(term) >= 0);
+      });
+      if (!items.length) return;
+      list.appendChild(el('h2', null, g));
+      var grid = el('div', 'grid');
+      items.forEach(function(r){
+        var ok = !!r.url;
+        var c = el('button', 'card' + (ok ? '' : ' off')); c.type = 'button';
+        c.appendChild(el('span', 'tag', r.tag || g));
+        c.appendChild(el('h3', null, r.title));
+        c.appendChild(el('p', null, r.desc || ''));
+        c.appendChild(el('span', 'go', ok ? 'Buka report →' : 'Link belum diisi'));
+        if (ok) c.onclick = function(){ location.hash = slug(r.title); };
+        grid.appendChild(c); shown++;
+      });
+      list.appendChild(grid);
+    });
+    if (!shown) list.appendChild(el('p', 'empty', 'Report tidak ditemukan.'));
+  }
+
+  function route(){
+    var h = decodeURIComponent(location.hash.slice(1));
+    var r = R.filter(function(x){ return x.url && slug(x.title) === h; })[0];
+    if (!r){ viewer.classList.remove('open'); frame.src = 'about:blank'; document.title = 'Dashboard Report MAX'; return; }
+    document.getElementById('vtitle').textContent = r.title;
+    document.getElementById('vopen').href = r.url;
+    frame.src = embedUrl(r);
+    viewer.classList.add('open');
+    document.title = r.title + ' · Report MAX';
+  }
+
+  document.getElementById('back').onclick = function(){ history.pushState('', '', location.pathname + location.search); route(); };
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && viewer.classList.contains('open')) document.getElementById('back').click(); });
+  q.addEventListener('input', render);
+  window.addEventListener('hashchange', route);
+  render(); route();
+})();
+</script>
+</body>
+</html>
