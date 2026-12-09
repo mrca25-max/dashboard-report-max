@@ -80,7 +80,7 @@ footer{margin-top:40px;color:var(--muted);font-size:12.5px;text-align:center}
   <div class="hint">Tidak tampil? Pastikan sudah login akun Google yang punya akses, atau klik “Buka di Google Sheets”.</div>
 </div>
 
-<script src="reports.js"></script>
+<script>document.write('<script src="reports.js?v=' + Date.now() + '"><\/script>');</script>
 <script>
 (function(){
   var R = window.REPORTS || [];
