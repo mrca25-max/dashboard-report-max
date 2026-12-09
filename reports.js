@@ -55,10 +55,11 @@ window.REPORTS = [
     tag: "KPI"
   },
   {
-    group: "Customer Care",
+    group: "CC",
     title: "Report CC",
     desc: "Rekap arbitrase / tiket CC per DP.",
-    url: "https://docs.google.com/spreadsheets/d/1bj0k8sR1_c_UKWaaqD8EDf7W6AYODWKf3exaSOeXyY8/edit",
+    url: "",            // dikunci: link sengaja tidak dicantumkan di web publik
+    locked: true,
     tag: "CC"
   }
 ];
