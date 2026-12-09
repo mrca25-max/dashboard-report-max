@@ -8,14 +8,14 @@ window.REPORTS = [
   {
     group: "Control Tower",
     title: "Control Tower Desember",
-    desc: "AWB open per DP (8 DP area MAX) — incoming Desember, warna status & STUCK.",
+    desc: "AWB belum end status per DP (8 DP area MAX) — incoming Desember, warna status & STUCK.",
     url: "https://docs.google.com/spreadsheets/d/1JujYVBPidH2d3I9AUvCasphnGFdd9dXqLZN7Igt5NsI/edit",
     tag: "CT"
   },
   {
     group: "Control Tower",
     title: "Control Tower November",
-    desc: "Sisa AWB open incoming November per DP.",
+    desc: "Sisa AWB incoming November yang belum end status per DP.",
     url: "https://docs.google.com/spreadsheets/d/1GgnJA_j-NzjWqsfXFAXBvKARq6ux2Tk9VR0xs-NXERk/edit",
     tag: "CT"
   },
