@@ -1,22 +1,24 @@
 // ============================================================
 //  DAFTAR REPORT — edit file ini saja untuk menambah / mengubah link.
-//  url  : link Google Sheets (boleh link /edit biasa). Kosongkan "" jika belum ada.
-//  gid  : (opsional) id tab yang langsung dibuka.
-//  group: nama kelompok kartu di dashboard.
+//  url   : link Google Sheets (boleh link /edit biasa). Kosongkan "" jika belum ada.
+//  gid   : (opsional) id tab yang langsung dibuka.
+//  group : nama kelompok kartu di dashboard.
+//  locked: true = kartu terkunci, tidak bisa diklik.
+//  Urutan: November dulu, lalu Desember.
 // ============================================================
 window.REPORTS = [
-  {
-    group: "Control Tower",
-    title: "Control Tower Desember",
-    desc: "AWB belum end status per DP (8 DP area MAX) — incoming Desember, warna status & STUCK.",
-    url: "https://docs.google.com/spreadsheets/d/1JujYVBPidH2d3I9AUvCasphnGFdd9dXqLZN7Igt5NsI/edit",
-    tag: "CT"
-  },
   {
     group: "Control Tower",
     title: "Control Tower November",
     desc: "Sisa AWB incoming November yang belum end status per DP.",
     url: "https://docs.google.com/spreadsheets/d/1GgnJA_j-NzjWqsfXFAXBvKARq6ux2Tk9VR0xs-NXERk/edit",
+    tag: "CT"
+  },
+  {
+    group: "Control Tower",
+    title: "Control Tower Desember",
+    desc: "AWB belum end status per DP (8 DP area MAX) — incoming Desember, warna status & STUCK.",
+    url: "https://docs.google.com/spreadsheets/d/1JujYVBPidH2d3I9AUvCasphnGFdd9dXqLZN7Igt5NsI/edit",
     tag: "CT"
   },
   {
@@ -28,17 +30,18 @@ window.REPORTS = [
   },
   {
     group: "Sprinter",
+    title: "TTD Sprinter November",
+    desc: "Total DELIV & TTD harian per sprinter (tab TTD SPRINTER, Data Progress Rekrut Sprinter Nov 2026).",
+    url: "https://docs.google.com/spreadsheets/d/1AYQQMxn4e5PJl-mTf-G4f4nPaYFK0OCWfwobE9XqQSs/edit",
+    gid: "2",
+    tag: "TTD"
+  },
+  {
+    group: "Sprinter",
     title: "TTD Sprinter Desember",
     desc: "Total DELIV & TTD harian per sprinter, tab per DP (Data Progress Rekrut Sprinter Des 2026).",
     url: "https://docs.google.com/spreadsheets/d/1jovDa0VEXfneh-c_l-WSW4FbFXytE350fF45ybAfDI4/edit",
     tag: "TTD"
-  },
-  {
-    group: "Progress Paket",
-    title: "Progress Paket Harian Desember",
-    desc: "Rekap incoming AWB per hari, 8 DP — ringkasan + tab per DP.",
-    url: "https://docs.google.com/spreadsheets/d/1eq5jlOV0ym0lJnllEUPO3wawFjbAC-XMu2hO7rOtX5I/edit",
-    tag: "HARIAN"
   },
   {
     group: "Progress Paket",
@@ -49,10 +52,10 @@ window.REPORTS = [
   },
   {
     group: "Progress Paket",
-    title: "Longtail KPI MAX",
-    desc: "AWB belum END STATUS ≥ 6 hari.",
-    url: "https://docs.google.com/spreadsheets/d/1J5Zo0Jktvl-omUC_b9igZrXS2Z1YKu1sutFHmerT7x0/edit",
-    tag: "KPI"
+    title: "Progress Paket Harian Desember",
+    desc: "Rekap incoming AWB per hari, 8 DP — ringkasan + tab per DP.",
+    url: "https://docs.google.com/spreadsheets/d/1eq5jlOV0ym0lJnllEUPO3wawFjbAC-XMu2hO7rOtX5I/edit",
+    tag: "HARIAN"
   },
   {
     group: "CC",
