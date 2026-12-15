@@ -7,36 +7,48 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-/* Tema gelap untuk semua browser */
 :root{
   color-scheme: dark;
-  --bg:#0f151b; --surface:#18212a; --text:#e7edf2; --muted:#94a2ae; --line:#26323d;
-  --accent:#2dd4bf; --accent-soft:#12302d; --coral:#f28b76; --shadow:0 1px 2px rgba(0,0,0,.4);
+  --bg:#0f151b; --surface:#18212a; --text:#e7edf2; --muted:#94a2ae; --line:#2c3945;
+  --accent:#2dd4bf; --accent-soft:#12302d; --coral:#f28b76; --head:#1e3a5f; --total:#22303d; --hi:#f6b26b;
 }
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;font-size:15px;line-height:1.5}
-.wrap{max-width:1120px;margin:0 auto;padding:28px 16px 48px}
-header{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-end;justify-content:space-between;margin-bottom:24px}
-h1{margin:0;font-size:26px;letter-spacing:-.01em}
-.sub{color:var(--muted);margin:4px 0 0}
-.search{flex:1 1 260px;max-width:340px;padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--text);font:inherit}
-.search:focus{outline:2px solid var(--accent);outline-offset:1px}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
-.chip{border:1px solid var(--line);background:var(--surface);color:var(--muted);padding:6px 12px;border-radius:999px;font:inherit;font-size:13px;cursor:pointer}
-.chip.on{background:var(--accent);border-color:var(--accent);color:#06201c;font-weight:600}
-h2{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:26px 0 10px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
-.card{all:unset;box-sizing:border-box;display:flex;flex-direction:column;gap:8px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px;box-shadow:var(--shadow);cursor:pointer;transition:transform .12s,border-color .12s}
-.card:hover,.card:focus-visible{transform:translateY(-2px);border-color:var(--accent)}
-.card.off{cursor:default;opacity:.6}
-.card.off:hover{transform:none;border-color:var(--line)}
-.tag{align-self:flex-start;font-size:11px;font-weight:700;letter-spacing:.06em;padding:3px 8px;border-radius:6px;background:var(--accent-soft);color:var(--accent)}
-.card h3{margin:0;font-size:16px}
-.card p{margin:0;color:var(--muted);font-size:13.5px;flex:1}
-.go{font-size:13px;font-weight:600;color:var(--accent)}
-.card.off .go{color:var(--coral)}
-.empty{color:var(--muted);padding:30px 0;text-align:center}
-/* Viewer */
+.wrap{max-width:1180px;margin:0 auto;padding:24px 16px 48px}
+h1{margin:0;font-size:24px;letter-spacing:-.01em}
+.sub{color:var(--muted);margin:2px 0 16px;font-size:13.5px}
+
+/* Tombol report */
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.dd{position:relative}
+.pill{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--surface);color:var(--text);padding:6px 12px;border-radius:999px;font:inherit;font-size:13px;font-weight:500;cursor:pointer}
+.pill:hover,.dd.open .pill{border-color:var(--accent);color:var(--accent)}
+.pill .car{font-size:10px;opacity:.7}
+.pill.off{color:var(--muted);cursor:default}
+.pill.off:hover{border-color:var(--line);color:var(--muted)}
+.menu{display:none;position:absolute;top:calc(100% + 6px);left:0;min-width:170px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:4px;z-index:5;box-shadow:0 8px 24px rgba(0,0,0,.45)}
+.dd.open .menu{display:block}
+.menu button{display:block;width:100%;text-align:left;border:0;background:none;color:var(--text);font:inherit;font-size:13.5px;padding:8px 10px;border-radius:7px;cursor:pointer}
+.menu button:hover{background:var(--accent-soft);color:var(--accent)}
+.menu button[disabled]{color:var(--muted);cursor:default;background:none}
+
+/* Tabel retur */
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px}
+.card h2{margin:0;font-size:18px}
+.card .src{color:var(--muted);font-size:13px;margin:2px 0 14px}
+.scroll{overflow-x:auto;border:1px solid var(--line);border-radius:10px}
+table{border-collapse:collapse;width:100%;min-width:900px;font-variant-numeric:tabular-nums}
+th,td{border:1px solid var(--line);padding:9px 12px;text-align:center}
+thead th{background:var(--head);color:#fff;font-weight:700;font-size:13.5px;line-height:1.25}
+thead tr+tr th{white-space:nowrap}
+tbody td:first-child{font-weight:600;text-align:left;white-space:nowrap}
+tbody tr:hover td{background:#1f2a35}
+td.z{color:var(--muted)}
+td.hi{color:var(--hi);font-weight:600}
+tfoot td{background:var(--total);font-weight:700;color:#fff}
+.note{color:var(--muted);font-size:12.5px;margin:10px 0 0}
+
+/* Viewer Google Sheets */
 .viewer{position:fixed;inset:0;background:var(--bg);display:none;flex-direction:column;z-index:10}
 .viewer.open{display:flex}
 .vbar{display:flex;align-items:center;gap:10px;padding:10px 16px;border-bottom:1px solid var(--line);background:var(--surface);flex-wrap:wrap}
@@ -45,21 +57,40 @@ h2{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--mute
 .btn.primary{background:var(--accent);border-color:var(--accent);color:#06201c;font-weight:600}
 .viewer iframe{flex:1;width:100%;border:0;background:#fff}
 .hint{font-size:12px;color:var(--muted);padding:6px 16px;background:var(--surface);border-top:1px solid var(--line)}
-footer{margin-top:40px;color:var(--muted);font-size:12.5px;text-align:center}
+footer{margin-top:32px;color:var(--muted);font-size:12.5px;text-align:center}
 </style>
 </head>
 <body>
 <div class="wrap">
-  <header>
-    <div>
-      <h1>Dashboard Report MAX</h1>
-      <p class="sub">Area MAX · 8 DP Maluku Utara — klik kartu untuk membuka spreadsheet.</p>
+  <h1>Dashboard Report MAX</h1>
+  <p class="sub">Area MAX · 8 DP Maluku Utara — klik tombol untuk membuka report di Google Sheets.</p>
+
+  <nav class="bar" id="bar" aria-label="Report Google Sheets"></nav>
+
+  <section class="card" aria-labelledby="rjudul">
+    <h2 id="rjudul"></h2>
+    <p class="src" id="rsumber"></p>
+    <div class="scroll">
+      <table>
+        <thead>
+          <tr>
+            <th rowspan="2">DROP POINT</th>
+            <th colspan="4">BELUM REGIS RETUR (umur sejak incoming)</th>
+            <th rowspan="2">Regis retur,<br>belum konfirmasi</th>
+            <th rowspan="2">Konfirmasi, belum<br>Pack &amp; Kirim</th>
+            <th rowspan="2">Konfirmasi,<br>baru Pack</th>
+            <th rowspan="2">Scan Kirim, belum<br>sampai gateway</th>
+          </tr>
+          <tr><th>Hari ke-1</th><th>Hari ke-2</th><th>Hari ke-3</th><th>Hari ke-4+</th></tr>
+        </thead>
+        <tbody id="rbody"></tbody>
+        <tfoot id="rfoot"></tfoot>
+      </table>
     </div>
-    <input id="q" class="search" type="search" placeholder="Cari report… (CT, TTD, incoming)" aria-label="Cari report">
-  </header>
-  <div class="chips" id="chips"></div>
-  <main id="list"></main>
-  <footer>Link report diatur di <code>reports.js</code>.</footer>
+    <p class="note" id="rnote">Angka oranye = nilai tertinggi di kolomnya.</p>
+  </section>
+
+  <footer>Link report diatur di <code>reports.js</code> · data retur di <code>retur-data.js</code>.</footer>
 </div>
 
 <div class="viewer" id="viewer" role="dialog" aria-modal="true">
@@ -72,13 +103,14 @@ footer{margin-top:40px;color:var(--muted);font-size:12.5px;text-align:center}
   <div class="hint">Tidak tampil? Pastikan sudah login akun Google yang punya akses, atau klik “Buka di Google Sheets”.</div>
 </div>
 
-<script>document.write('<script src="reports.js?v=' + Date.now() + '"><\/script>');</script>
+<script>
+document.write('<script src="reports.js?v=' + Date.now() + '"><\/script>');
+document.write('<script src="retur-data.js?v=' + Date.now() + '"><\/script>');
+</script>
 <script>
 (function(){
   var R = window.REPORTS || [];
-  var list = document.getElementById('list'), chips = document.getElementById('chips'), q = document.getElementById('q');
-  var viewer = document.getElementById('viewer'), frame = document.getElementById('frame');
-  var group = 'Semua';
+  var bar = document.getElementById('bar'), viewer = document.getElementById('viewer'), frame = document.getElementById('frame');
 
   function slug(s){ return s.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,''); }
   function sheetId(u){ var m = /\/spreadsheets\/d\/([A-Za-z0-9_-]+)/.exec(u||''); return m ? m[1] : null; }
@@ -89,60 +121,74 @@ footer{margin-top:40px;color:var(--muted);font-size:12.5px;text-align:center}
     return 'https://docs.google.com/spreadsheets/d/' + id + '/htmlview?widget=true&headers=false' + (g ? '&gid=' + g : '');
   }
   function el(tag, cls, text){ var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+  function usable(r){ return !!r.url && !r.locked; }
 
-  var groups = ['Semua'];
+  // ---- Tombol per kelompok, dengan menu pilihan ----
+  var groups = [];
   R.forEach(function(r){ if (groups.indexOf(r.group) < 0) groups.push(r.group); });
+  function closeAll(except){ [].forEach.call(bar.querySelectorAll('.dd.open'), function(d){ if (d !== except) d.classList.remove('open'); }); }
   groups.forEach(function(g){
-    var b = el('button', 'chip' + (g === group ? ' on' : ''), g); b.type = 'button';
-    b.onclick = function(){ group = g; [].forEach.call(chips.children, function(c){ c.classList.toggle('on', c.textContent === g); }); render(); };
-    chips.appendChild(b);
-  });
-
-  function render(){
-    var term = q.value.trim().toLowerCase();
-    list.innerHTML = '';
-    var shown = 0;
-    groups.slice(1).forEach(function(g){
-      if (group !== 'Semua' && group !== g) return;
-      var items = R.filter(function(r){
-        return r.group === g && (!term || (r.title + ' ' + r.desc + ' ' + r.tag).toLowerCase().indexOf(term) >= 0);
-      });
-      if (!items.length) return;
-      list.appendChild(el('h2', null, g));
-      var grid = el('div', 'grid');
-      items.forEach(function(r){
-        var ok = !!r.url && !r.locked;
-        var c = el('button', 'card' + (ok ? '' : ' off')); c.type = 'button';
-        c.appendChild(el('span', 'tag', r.tag || g));
-        c.appendChild(el('h3', null, r.title));
-        c.appendChild(el('p', null, r.desc || ''));
-        c.appendChild(el('span', 'go', ok ? 'Buka report →' : (r.locked ? '🔒 Terkunci' : 'Link belum diisi')));
-        if (ok) c.onclick = function(){ location.hash = slug(r.title); };
-        grid.appendChild(c); shown++;
-      });
-      list.appendChild(grid);
+    var items = R.filter(function(r){ return r.group === g; });
+    var dd = el('div', 'dd'), btn = el('button', 'pill'); btn.type = 'button';
+    var anyOk = items.some(usable);
+    if (!anyOk){
+      btn.className = 'pill off'; btn.textContent = '🔒 ' + g; btn.title = 'Terkunci';
+      dd.appendChild(btn); bar.appendChild(dd); return;
+    }
+    btn.appendChild(document.createTextNode(g + ' '));
+    btn.appendChild(el('span', 'car', '▾'));
+    btn.setAttribute('aria-haspopup', 'true');
+    var menu = el('div', 'menu');
+    items.forEach(function(r){
+      var b = el('button', null, (r.short || r.title) + (usable(r) ? '' : ' 🔒')); b.type = 'button'; b.title = r.desc || r.title;
+      if (usable(r)) b.onclick = function(){ closeAll(); location.hash = slug(r.title); };
+      else b.disabled = true;
+      menu.appendChild(b);
     });
-    if (!shown) list.appendChild(el('p', 'empty', 'Report tidak ditemukan.'));
-  }
+    btn.onclick = function(e){ e.stopPropagation(); var open = !dd.classList.contains('open'); closeAll(dd); dd.classList.toggle('open', open); btn.setAttribute('aria-expanded', open); };
+    dd.appendChild(btn); dd.appendChild(menu); bar.appendChild(dd);
+  });
+  document.addEventListener('click', function(){ closeAll(); });
 
+  // ---- Tabel retur ----
+  var D = window.RETUR || {rows: []};
+  var fmt = function(n){ return Number(n).toLocaleString('id-ID'); };
+  document.getElementById('rjudul').textContent = D.judul || 'Report Retur per Drop Point';
+  document.getElementById('rsumber').textContent = D.sumber || '';
+  if (D.catatan) document.getElementById('rnote').textContent = D.catatan + ' Angka oranye = nilai tertinggi di kolomnya.';
+  var ncol = 8, tot = [], max = [], i;
+  for (i = 0; i < ncol; i++){ tot[i] = 0; max[i] = 0; }
+  D.rows.forEach(function(r){ for (var i = 0; i < ncol; i++){ tot[i] += r[i+1]; if (r[i+1] > max[i]) max[i] = r[i+1]; } });
+  var body = document.getElementById('rbody');
+  D.rows.forEach(function(r){
+    var tr = el('tr'); tr.appendChild(el('td', null, r[0]));
+    for (var i = 0; i < ncol; i++){
+      var v = r[i+1]; tr.appendChild(el('td', v === 0 ? 'z' : (v === max[i] ? 'hi' : null), fmt(v)));
+    }
+    body.appendChild(tr);
+  });
+  var ft = el('tr'); ft.appendChild(el('td', null, 'TOTAL'));
+  tot.forEach(function(v){ ft.appendChild(el('td', null, fmt(v))); });
+  document.getElementById('rfoot').appendChild(ft);
+
+  // ---- Viewer Google Sheets ----
   function route(){
     var h = decodeURIComponent(location.hash.slice(1));
-    var r = R.filter(function(x){ return x.url && !x.locked && slug(x.title) === h; })[0];
+    var r = R.filter(function(x){ return usable(x) && slug(x.title) === h; })[0];
     if (!r){ viewer.classList.remove('open'); frame.src = 'about:blank'; document.title = 'Dashboard Report MAX'; return; }
     document.getElementById('vtitle').textContent = r.title;
-    var vo = document.getElementById('vopen'); vo.href = r.url;
-    vo.textContent = sheetId(r.url) ? 'Buka di Google Sheets ↗' : 'Buka di tab baru ↗';
-    document.querySelector('.hint').style.display = sheetId(r.url) ? '' : 'none';
+    document.getElementById('vopen').href = r.url;
     frame.src = embedUrl(r);
     viewer.classList.add('open');
     document.title = r.title + ' · Report MAX';
   }
-
   document.getElementById('back').onclick = function(){ history.pushState('', '', location.pathname + location.search); route(); };
-  document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && viewer.classList.contains('open')) document.getElementById('back').click(); });
-  q.addEventListener('input', render);
+  document.addEventListener('keydown', function(e){
+    if (e.key !== 'Escape') return;
+    if (viewer.classList.contains('open')) document.getElementById('back').click(); else closeAll();
+  });
   window.addEventListener('hashchange', route);
-  render(); route();
+  route();
 })();
 </script>
 </body>
