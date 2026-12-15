@@ -58,6 +58,13 @@ window.REPORTS = [
     tag: "INCOMING"
   },
   {
+    group: "Retur",
+    title: "Report Retur per Drop Point",
+    desc: "Retur per DP: belum regis (umur hari ke-1 s/d 4+), regis belum konfirmasi, belum Pack/Kirim, belum sampai gateway.",
+    url: "retur.html",
+    tag: "RETUR"
+  },
+  {
     group: "CC",
     title: "Report CC",
     desc: "Rekap arbitrase / tiket CC per DP.",

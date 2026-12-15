@@ -130,7 +130,9 @@ footer{margin-top:40px;color:var(--muted);font-size:12.5px;text-align:center}
     var r = R.filter(function(x){ return x.url && !x.locked && slug(x.title) === h; })[0];
     if (!r){ viewer.classList.remove('open'); frame.src = 'about:blank'; document.title = 'Dashboard Report MAX'; return; }
     document.getElementById('vtitle').textContent = r.title;
-    document.getElementById('vopen').href = r.url;
+    var vo = document.getElementById('vopen'); vo.href = r.url;
+    vo.textContent = sheetId(r.url) ? 'Buka di Google Sheets ↗' : 'Buka di tab baru ↗';
+    document.querySelector('.hint').style.display = sheetId(r.url) ? '' : 'none';
     frame.src = embedUrl(r);
     viewer.classList.add('open');
     document.title = r.title + ' · Report MAX';
