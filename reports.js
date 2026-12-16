@@ -20,7 +20,7 @@ window.REPORTS = [
     group: "Control Tower",
     title: "Control Tower Desember",
     short: "Desember",
-    desc: "AWB belum end status per DP (8 DP area MAX) — incoming Desember, warna status & STUCK.",
+    desc: "AWB belum end status per DP (11 DP area MAX, termasuk KOTA) — incoming Desember, warna status & STUCK.",
     url: "https://docs.google.com/spreadsheets/d/1JujYVBPidH2d3I9AUvCasphnGFdd9dXqLZN7Igt5NsI/edit",
     tag: "CT"
   },
@@ -53,7 +53,7 @@ window.REPORTS = [
     group: "Data Incoming per Hari",
     title: "Data Incoming per Hari November",
     short: "November",
-    desc: "Rekap incoming AWB per hari, 8 DP — November 2026.",
+    desc: "Rekap incoming AWB per hari, 11 DP — November 2026.",
     url: "https://docs.google.com/spreadsheets/d/1YS4SzCSJFR8_4byQvR0XCIq8kembaus4sqI9su3BUZY/edit",
     tag: "INCOMING"
   },
@@ -61,7 +61,7 @@ window.REPORTS = [
     group: "Data Incoming per Hari",
     title: "Data Incoming per Hari Desember",
     short: "Desember",
-    desc: "Rekap incoming AWB per hari, 8 DP — ringkasan + tab per DP.",
+    desc: "Rekap incoming AWB per hari, 11 DP — ringkasan + tab per DP.",
     url: "https://docs.google.com/spreadsheets/d/1eq5jlOV0ym0lJnllEUPO3wawFjbAC-XMu2hO7rOtX5I/edit",
     tag: "INCOMING"
   },
